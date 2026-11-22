@@ -87,6 +87,8 @@ val envConnectionFeatureModule = module {
                 ),
                 cookieManager = getOrNull(),
                 memoriesRepository = getOrNull(),
+                importQueueRepository = getOrNull(),
+                libraryHashesRepository = getOrNull(),
                 application = androidApplication(),
             )
         } bind DisconnectFromEnvUseCase::class
