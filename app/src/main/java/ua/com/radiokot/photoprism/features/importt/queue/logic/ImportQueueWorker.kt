@@ -93,6 +93,7 @@ class ImportQueueWorker(
             sessionService = sessionScope.get(),
             uploadService = sessionScope.get(),
             filesService = sessionScope.get(),
+            photosService = sessionScope.get(),
             libraryHashesRepository = get(),
             uploadProgress = get(),
             libraryRootUrl = sessionScope.get<EnvSession>().envConnectionParams.rootUrl.toString(),
