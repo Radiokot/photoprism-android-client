@@ -29,9 +29,17 @@ class ParseImportIntentUseCase(
                 intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
                     ?.also(uris::add)
 
-            Intent.ACTION_SEND_MULTIPLE ->
-                intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
-                    ?.also(uris::addAll)
+            Intent.ACTION_SEND_MULTIPLE -> {
+                val clipData = intent.clipData
+                if (clipData != null) {
+                    for (i in 0..<clipData.itemCount) {
+                        uris.add(clipData.getItemAt(i).uri)
+                    }
+                } else {
+                    intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
+                        ?.also(uris::addAll)
+                }
+            }
         }
 
         check(uris.isNotEmpty()) {

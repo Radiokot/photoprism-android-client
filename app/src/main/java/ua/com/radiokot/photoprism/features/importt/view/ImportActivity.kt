@@ -1,6 +1,7 @@
 package ua.com.radiokot.photoprism.features.importt.view
 
 import android.annotation.SuppressLint
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -216,9 +217,12 @@ class ImportActivity : BaseActivity() {
         ): Intent =
             Intent(context, ImportActivity::class.java)
                 .setAction(Intent.ACTION_SEND_MULTIPLE)
-                .putParcelableArrayListExtra(
-                    Intent.EXTRA_STREAM,
-                    ArrayList(uris),
-                )
+                .apply {
+                    // ClipData is packed more tightly into an Intent than an ArrayList.
+                    clipData = ClipData.newRawUri("import", uris.first())
+                    for (i in 1..<uris.size) {
+                        clipData!!.addItem(ClipData.Item(uris[i]))
+                    }
+                }
     }
 }
