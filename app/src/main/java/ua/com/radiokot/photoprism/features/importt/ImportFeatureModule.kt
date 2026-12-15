@@ -8,7 +8,7 @@ import org.koin.dsl.module
 import ua.com.radiokot.photoprism.env.data.model.EnvSession
 import ua.com.radiokot.photoprism.features.albums.albumsFeatureModule
 import ua.com.radiokot.photoprism.features.importt.logic.ImportFilesUseCase
-import ua.com.radiokot.photoprism.features.importt.logic.ParseImportIntentUseCase
+import ua.com.radiokot.photoprism.features.importt.logic.ParseImportIntent
 import ua.com.radiokot.photoprism.features.importt.view.ImportNotificationsManager
 import ua.com.radiokot.photoprism.features.importt.view.model.ImportViewModel
 
@@ -29,10 +29,10 @@ val importFeatureModule = module {
     }
 
     single {
-        ParseImportIntentUseCase(
+        ParseImportIntent(
             contentResolver = androidApplication().contentResolver,
         )
-    } bind ParseImportIntentUseCase::class
+    } bind ParseImportIntent::class
 
     singleOf(::ImportNotificationsManager)
 }

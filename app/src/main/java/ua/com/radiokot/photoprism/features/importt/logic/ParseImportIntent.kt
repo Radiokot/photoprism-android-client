@@ -5,17 +5,20 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.MediaStore.MediaColumns
 import androidx.core.database.getLongOrNull
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import ua.com.radiokot.photoprism.extension.kLogger
 import ua.com.radiokot.photoprism.features.importt.model.ImportableFile
 
-class ParseImportIntentUseCase(
+class ParseImportIntent(
     private val contentResolver: ContentResolver,
 ) {
-    private val log = kLogger("ParseImportIntentUseCase")
+    private val log = kLogger("ParseImportIntent")
 
-    operator fun invoke(
+    suspend operator fun invoke(
         intent: Intent,
-    ): List<ImportableFile> {
+    ): List<ImportableFile> = withContext(Dispatchers.IO) {
         check(intent.action in setOf(Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE)) {
             "The intent has unsupported action ${intent.action}"
         }
@@ -46,10 +49,12 @@ class ParseImportIntentUseCase(
             "The intent has no URIs"
         }
 
-        return uris.mapNotNull { uri ->
+        return@withContext uris.mapNotNull { uri ->
             val mimeType: String? = contentResolver.getType(uri)
             val reportedSize: Long?
             val displayName: String
+
+            ensureActive()
 
             val queryCursor = contentResolver.query(
                 uri,

@@ -309,5 +309,6 @@
     <string name="is_private">私有</string>
     <string name="panorama_view_use_phone_movement">使用手机移动</string>
     <string name="panorama_view_only_use_gestures">仅使用手势</string>
+    <string name="import_counting_size_progress">正在计算大小…</string>
 
 </resources>

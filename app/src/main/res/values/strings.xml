@@ -314,4 +314,5 @@
     <string name="is_private">Private</string>
     <string name="panorama_view_use_phone_movement">Use phone movement</string>
     <string name="panorama_view_only_use_gestures">Only use gestures</string>
+    <string name="import_counting_size_progress">Counting size…</string>
 </resources>

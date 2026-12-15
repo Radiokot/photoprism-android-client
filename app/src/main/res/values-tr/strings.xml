@@ -309,5 +309,6 @@
     <string name="is_private">Özel</string>
     <string name="panorama_view_use_phone_movement">Telefon hareketini kullan</string>
     <string name="panorama_view_only_use_gestures">Sadece jestleri kullan</string>
+    <string name="import_counting_size_progress">Boyut sayılıyor…</string>
 
 </resources>

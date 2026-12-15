@@ -79,10 +79,8 @@ class ImportActivity : BaseActivity() {
     }
 
     private fun subscribeToData() {
-        viewModel.summary.observe(
-            this,
-            ::showSummary
-        )
+        viewModel.filesSummary.observe(this) { updateSummary() }
+        viewModel.selectedAlbumTitles.observe(this) { updateSummary() }
 
         fun permissionRationaleObserver(rationaleView: TextView) = Observer { isVisible: Boolean ->
             rationaleView.isVisible = isVisible
@@ -137,26 +135,43 @@ class ImportActivity : BaseActivity() {
         }
     }
 
-    private fun showSummary(summary: ImportViewModel.Summary) {
+    private fun updateSummary() {
         cardContentView.summaryItemsLayout.removeAllViews()
 
         addSummaryItem(
-            content = summary.libraryRootUrl,
+            content = viewModel.libraryRootUrl,
             summary = R.string.library_root_url,
         )
+
+        val filesSummary = viewModel.filesSummary.value
+        if (filesSummary == null) {
+            addSummaryItem(
+                content = getString(R.string.import_counting_size_progress),
+                summary = R.string.import_to_be_uploaded,
+            )
+        } else {
+            addSummaryItem(
+                content = getString(
+                    R.string.template_import_files_size,
+                    resources.getQuantityString(
+                        R.plurals.files,
+                        filesSummary.fileCount,
+                        filesSummary.fileCount
+                    ),
+                    filesSummary.reportedSizeMb,
+                ),
+                summary = R.string.import_to_be_uploaded,
+            )
+        }
+
         addSummaryItem(
-            content = getString(
-                R.string.template_import_files_size,
-                resources.getQuantityString(R.plurals.files, summary.fileCount, summary.fileCount),
-                summary.reportedSizeMb,
-            ),
-            summary = R.string.import_to_be_uploaded,
-        )
-        addSummaryItem(
-            content = summary.albums
-                .takeIf(Collection<*>::isNotEmpty)
-                ?.joinToString()
-                ?: getString(R.string.import_albums_not_selected),
+            content =
+                viewModel
+                    .selectedAlbumTitles
+                    .value
+                    ?.takeIf(Collection<*>::isNotEmpty)
+                    ?.joinToString()
+                    ?: getString(R.string.import_albums_not_selected),
             summary = R.string.albums,
             onClick = viewModel::onAlbumsClicked,
         )

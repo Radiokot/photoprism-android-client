@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Slightly off color of the More button in the selection menu
+- Freezing for a while when preparing hundreds of files for import
 
 ## [1.47.1] - 2026-09-26
 

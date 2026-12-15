@@ -309,5 +309,6 @@
     <string name="is_private">Приватное</string>
     <string name="panorama_view_use_phone_movement">Использовать движение телефона</string>
     <string name="panorama_view_only_use_gestures">Использовать только жесты</string>
+    <string name="import_counting_size_progress">Подсчёт размера…</string>
 
 </resources>

@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.OutOfQuotaPolicy
@@ -14,6 +15,7 @@ import androidx.work.WorkManager
 import io.reactivex.rxjava3.kotlin.toCompletable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.subjects.PublishSubject
+import kotlinx.coroutines.launch
 import ua.com.radiokot.photoprism.di.JsonObjectMapper
 import ua.com.radiokot.photoprism.env.data.model.EnvSession
 import ua.com.radiokot.photoprism.extension.autoDispose
@@ -21,17 +23,17 @@ import ua.com.radiokot.photoprism.extension.isSelfPermissionGranted
 import ua.com.radiokot.photoprism.extension.kLogger
 import ua.com.radiokot.photoprism.extension.observeOnMain
 import ua.com.radiokot.photoprism.features.albums.data.model.DestinationAlbum
+import ua.com.radiokot.photoprism.features.albums.data.storage.AlbumsRepository
 import ua.com.radiokot.photoprism.features.importt.logic.ImportFilesWorker
-import ua.com.radiokot.photoprism.features.importt.logic.ParseImportIntentUseCase
+import ua.com.radiokot.photoprism.features.importt.logic.ParseImportIntent
 import ua.com.radiokot.photoprism.features.importt.model.ImportableFile
 import ua.com.radiokot.photoprism.features.importt.model.reportedSizeMb
-import ua.com.radiokot.photoprism.features.albums.data.storage.AlbumsRepository
 import java.io.File
 
 class ImportViewModel(
-    private val parseImportIntentUseCase: ParseImportIntentUseCase,
+    private val parseImportIntent: ParseImportIntent,
     private val albumsRepository: AlbumsRepository,
-    private val session: EnvSession,
+    session: EnvSession,
     private val jsonObjectMapper: JsonObjectMapper,
     application: Application,
 ) : AndroidViewModel(application) {
@@ -40,28 +42,31 @@ class ImportViewModel(
     private var isInitialized = false
     private lateinit var files: List<ImportableFile>
     private val permissionsToCheckBeforeStart = mutableListOf<String>()
-    private var albums: Set<DestinationAlbum> = emptySet()
+    private var selectedAlbums: Set<DestinationAlbum> = emptySet()
     private val uploadUniqueName = "${ImportFilesWorker.TAG}:${System.currentTimeMillis()}"
 
-    val summary: MutableLiveData<Summary> = MutableLiveData()
+    val libraryRootUrl: String = session.envConnectionParams.rootUrl.toString()
+    val filesSummary: MutableLiveData<FilesSummary?> = MutableLiveData(null)
+    val selectedAlbumTitles: MutableLiveData<Collection<String>> = MutableLiveData(emptySet())
     val isNotificationPermissionRationaleVisible: MutableLiveData<Boolean> = MutableLiveData(false)
     val isMediaPermissionRationaleVisible: MutableLiveData<Boolean> = MutableLiveData(false)
     private val eventsSubject = PublishSubject.create<Event>()
     val events = eventsSubject.observeOnMain()
-    val isStartButtonEnabled: MutableLiveData<Boolean> = MutableLiveData(true)
+    val isStartButtonEnabled: MutableLiveData<Boolean> = MutableLiveData(false)
 
     fun initOnce(importIntent: Intent) {
         if (isInitialized) {
             return
         }
 
-        files = parseImportIntentUseCase(importIntent)
-
-        summary.value = Summary(
-            libraryRootUrl = session.envConnectionParams.rootUrl.toString(),
-            fileCount = files.size,
-            reportedSizeMb = files.reportedSizeMb,
-        )
+        viewModelScope.launch {
+            files = parseImportIntent(importIntent)
+            filesSummary.value = FilesSummary(
+                fileCount = files.size,
+                reportedSizeMb = files.reportedSizeMb,
+            )
+            isStartButtonEnabled.postValue(true)
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
             && !context.isSelfPermissionGranted(Manifest.permission.ACCESS_MEDIA_LOCATION)
@@ -83,7 +88,7 @@ class ImportViewModel(
 
         log.debug {
             "initOnce(): initialized:" +
-                    "\nsummary=${summary.value}," +
+                    "\nsummary=${filesSummary.value}," +
                     "\npermissionsToCheckBeforeStart=$permissionsToCheckBeforeStart"
         }
     }
@@ -121,7 +126,7 @@ class ImportViewModel(
 
         eventsSubject.onNext(
             Event.OpenAlbumSelectionForResult(
-                currentlySelectedAlbums = albums,
+                currentlySelectedAlbums = selectedAlbums,
             )
         )
     }
@@ -132,11 +137,8 @@ class ImportViewModel(
                     "\nselectedAlbums=${selectedAlbums.size}"
         }
 
-        this.albums = selectedAlbums
-
-        summary.value = summary.value!!.copy(
-            albums = selectedAlbums.map(DestinationAlbum::title),
-        )
+        this.selectedAlbums = selectedAlbums
+        this.selectedAlbumTitles.value = selectedAlbums.map(DestinationAlbum::title)
     }
 
     fun onPermissionsResult(results: Map<String, Boolean>) {
@@ -183,7 +185,7 @@ class ImportViewModel(
                     .setInputData(
                         ImportFilesWorker.getInputData(
                             fileListJsonFile = fileListJsonFile,
-                            albums = albums,
+                            albums = selectedAlbums,
                             jsonObjectMapper = jsonObjectMapper,
                         )
                     )
@@ -199,11 +201,9 @@ class ImportViewModel(
         eventsSubject.onNext(Event.Finish)
     }.toCompletable().subscribeOn(Schedulers.io())
 
-    data class Summary(
-        val libraryRootUrl: String,
+    data class FilesSummary(
         val fileCount: Int,
         val reportedSizeMb: Double,
-        val albums: Collection<String> = emptySet(),
     )
 
     sealed interface Event {

@@ -302,5 +302,6 @@
     <string name="is_private">Prywatne</string>
     <string name="panorama_view_use_phone_movement">Używanie ruchu telefonu</string>
     <string name="panorama_view_only_use_gestures">Używanie tylko gestów</string>
+    <string name="import_counting_size_progress">Obliczanie rozmiaru…</string>
 
 </resources>

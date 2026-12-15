@@ -310,5 +310,6 @@
     <string name="is_private">Privé</string>
     <string name="panorama_view_use_phone_movement">Utiliser le mouvement du téléphone</string>
     <string name="panorama_view_only_use_gestures">Utiliser uniquement les gestes</string>
+    <string name="import_counting_size_progress">Calcul de la taille…</string>
 
 </resources>

@@ -309,5 +309,6 @@
     <string name="is_private">Ιδιωτικό</string>
     <string name="panorama_view_use_phone_movement">Χρήση κίνησης τηλεφώνου</string>
     <string name="panorama_view_only_use_gestures">Χρήση μόνο χειρονομιών</string>
+    <string name="import_counting_size_progress">Υπολογισμός μεγέθους…</string>
 
 </resources>

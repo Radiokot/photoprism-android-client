@@ -310,5 +310,6 @@
     <string name="is_private">Soukromé</string>
     <string name="panorama_view_use_phone_movement">Použít pohyb telefonu</string>
     <string name="panorama_view_only_use_gestures">Použít pouze gesta</string>
+    <string name="import_counting_size_progress">Zjišťování velikosti…</string>
 
 </resources>
