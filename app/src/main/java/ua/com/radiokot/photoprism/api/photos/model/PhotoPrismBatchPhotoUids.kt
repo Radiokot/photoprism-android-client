@@ -8,4 +8,6 @@ class PhotoPrismBatchPhotoUids
 constructor(
     @JsonProperty("photos")
     val photoUids: Collection<String>,
+    @JsonProperty("state")
+    val state: String? = null,
 )

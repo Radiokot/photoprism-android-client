@@ -55,7 +55,7 @@ class SimpleGalleryMediaRepository(
     override fun getPage(
         limit: Int,
         cursor: String?,
-        order: PagingOrder
+        order: PagingOrder,
     ): Single<DataPage<GalleryMedia>> {
         // Must not be changed to a set. Do not distinct items.
         // See .addNewPageItems for explanation.
@@ -305,7 +305,7 @@ class SimpleGalleryMediaRepository(
         }
 
     fun archive(
-        itemUids: Collection<String>
+        itemUids: Collection<String>,
     ): Completable = {
         photoPrismPhotosService.batchArchive(PhotoPrismBatchPhotoUids(itemUids))
     }
@@ -316,9 +316,14 @@ class SimpleGalleryMediaRepository(
         }
 
     fun delete(
-        itemUids: Collection<String>
+        itemUids: Collection<String>,
     ): Completable = {
-        photoPrismPhotosService.batchDelete(PhotoPrismBatchPhotoUids(itemUids))
+        photoPrismPhotosService.batchDelete(
+            batchPhotoUids = PhotoPrismBatchPhotoUids(
+                photoUids = itemUids,
+                state = "any",
+            ),
+        )
     }
         .toCompletable()
         .subscribeOn(Schedulers.io())
