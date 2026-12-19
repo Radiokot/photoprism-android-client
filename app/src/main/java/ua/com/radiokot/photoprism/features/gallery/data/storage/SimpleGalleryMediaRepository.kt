@@ -318,12 +318,14 @@ class SimpleGalleryMediaRepository(
     fun delete(
         itemUids: Collection<String>,
     ): Completable = {
-        photoPrismPhotosService.batchDelete(
-            batchPhotoUids = PhotoPrismBatchPhotoUids(
-                photoUids = itemUids,
-                state = "any",
-            ),
-        )
+        // TODO do in one request with state "any" on next PP release.
+        val batch = PhotoPrismBatchPhotoUids(itemUids)
+
+        batch.state = null
+        photoPrismPhotosService.batchArchive(batch)
+
+        batch.state = "archived"
+        photoPrismPhotosService.batchDelete(batch)
     }
         .toCompletable()
         .subscribeOn(Schedulers.io())
