@@ -1,0 +1,8 @@
+Full: https://radiokot.com.ua/pp-changes
+
+Fixed:
+
+- Slightly off color of the More button in the selection menu
+- Freezing for a while when preparing hundreds of files for import
+- Failing to delete not archived entries on PhotoPrism version 261029-963b58c50
+- Not updating memories and photo frame widgets when connected to a VPN

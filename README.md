@@ -37,7 +37,7 @@ For this, I recommend [Autosync](https://play.google.com/store/apps/details?id=c
 
 ## Compatibility
 The gallery runs on Android 5.0+ and it is confirmed to work with the PhotoPrism release of 
-[September 19, 2026](https://github.com/photoprism/photoprism/releases/tag/260919-28c46a116).
+[October 29, 2026](https://github.com/photoprism/photoprism/releases/tag/261029-963b58c50).
 Compatibility with older PhotoPrism versions may be partial.
 
 ## Download

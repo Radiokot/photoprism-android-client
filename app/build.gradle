@@ -29,8 +29,8 @@ android {
         targetSdk 36
 
         applicationId "ua.com.radiokot.photoprism"
-        versionCode 73
-        versionName "1.47.1"
+        versionCode 74
+        versionName "1.47.2"
 
         // Must be aligned with @xml/locale_config and values-*.
         resConfigs "en", "cs", "de", "el", "es", "fr", "it", "pl", "ru", "tr", "uk",

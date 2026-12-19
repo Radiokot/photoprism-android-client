@@ -5,12 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.47.2] - 2026-12-19
 
 ### Fixed
 
 - Slightly off color of the More button in the selection menu
 - Freezing for a while when preparing hundreds of files for import
+- Failing to delete not archived entries on PhotoPrism version 261029-963b58c50
+- Not updating memories and photo frame widgets when connected to a VPN
 
 ## [1.47.1] - 2026-09-26
 
@@ -18,8 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - On the people selection screen, showing the Done button behind the navigation
 - Use of `fit_2048` and `fit_3840` previews which are only available with Dynamic Previews enabled
-- Failing to delete not archived entries on PhotoPrism version 261029-963b58c50
-- Not updating memories and photo frame widgets when connected to a VPN
 
 ## [1.47.0] - 2026-09-22
 
@@ -41,8 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Ability to select images and videos to import from the main screen
-  (it is still possible to share files to the gallery from any app to import them)
+- Ability to select images and videos to import from the main screen (it is still possible to share
+  files to the gallery from any app to import them)
 
 ### Fixed
 
@@ -179,8 +179,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are now presented in the enhanced live photo viewer
 - Live entries are now shown when picking images for another app
 - Live entries can now be shown in
-  a [Photo frame widget](https://github.com/Radiokot/photoprism-android-client/wiki/Photo-frame-widget-extension) (
-  as still images, of course)
+  a [Photo frame widget](https://github.com/Radiokot/photoprism-android-client/wiki/Photo-frame-widget-extension)
+  (as still images, of course)
 - When sharing or downloading Lives, the image file is now returned
 
 ## [1.37.1] - 2025-06-04
@@ -1132,4 +1132,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [1.47.1]: https://github.com/Radiokot/photoprism-android-client/compare/1.47.0(72)...1.47.1(73)
 
-[Unreleased]: https://github.com/Radiokot/photoprism-android-client/compare/1.47.1(73)...HEAD
+[1.47.2]: https://github.com/Radiokot/photoprism-android-client/compare/1.47.1(73)...1.47.2(74)
+
+[Unreleased]: https://github.com/Radiokot/photoprism-android-client/compare/1.47.2(74)...HEAD
