@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On the people selection screen, showing the Done button behind the navigation
 - Use of `fit_2048` and `fit_3840` previews which are only available with Dynamic Previews enabled
 - Failing to delete not archived entries on PhotoPrism version 261029-963b58c50
+- Not updating memories and photo frame widgets when connected to a VPN
 
 ## [1.47.0] - 2026-09-22
 

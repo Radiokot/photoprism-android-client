@@ -30,6 +30,7 @@ class ScheduleDailyMemoriesUpdatesUseCase(
         .setRequiredNetworkRequest(
             networkRequest = NetworkRequest.Builder()
                 .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
                 .build(),
             networkType = NetworkType.CONNECTED,
         )

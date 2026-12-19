@@ -37,7 +37,7 @@ class PhotoFrameWidgetProvider : AppWidgetProvider(), KoinComponent {
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
-        appWidgetIds: IntArray
+        appWidgetIds: IntArray,
     ) = appWidgetIds.forEach { widgetId ->
         log.debug {
             "onUpdate(): updating:" +
@@ -75,7 +75,7 @@ class PhotoFrameWidgetProvider : AppWidgetProvider(), KoinComponent {
         context: Context,
         appWidgetManager: AppWidgetManager,
         appWidgetId: Int,
-        newOptions: Bundle
+        newOptions: Bundle,
     ) {
         log.debug {
             "onAppWidgetOptionsChanged(): options_changed:" +
@@ -165,6 +165,7 @@ class PhotoFrameWidgetProvider : AppWidgetProvider(), KoinComponent {
                     .setRequiredNetworkRequest(
                         networkRequest = NetworkRequest.Builder()
                             .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                            .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
                             .build(),
                         networkType = NetworkType.CONNECTED,
                     )
@@ -204,7 +205,7 @@ class PhotoFrameWidgetProvider : AppWidgetProvider(), KoinComponent {
     private fun reloadWidgetPhotoIfPossible(
         context: Context,
         appWidgetManager: AppWidgetManager,
-        widgetId: Int
+        widgetId: Int,
     ) {
         val reloadPhotoUseCase = sessionScope?.get<ReloadPhotoFrameWidgetPhotoUseCase>()
         if (reloadPhotoUseCase == null) {
