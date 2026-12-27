@@ -223,7 +223,7 @@ class GalleryMedia(
             val kind: Kind,
         ) : TypeData(TypeName.LIVE), Viewable.AsVideo, Viewable.AsImage {
             init {
-                require((fullDurationMs ?: 0L) != 0L) {
+                require(fullDurationMs == null || fullDurationMs > 0L) {
                     "The full duration must be either null or positive"
                 }
             }
