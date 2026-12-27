@@ -8,6 +8,7 @@ import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.kotlin.toCompletable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import kotlinx.parcelize.Parcelize
+import retrofit2.HttpException
 import ua.com.radiokot.photoprism.api.model.PhotoPrismOrder
 import ua.com.radiokot.photoprism.api.photos.model.PhotoPrismBatchPhotoEdit
 import ua.com.radiokot.photoprism.api.photos.model.PhotoPrismBatchPhotoUids
@@ -30,6 +31,7 @@ import ua.com.radiokot.photoprism.features.gallery.data.model.parsePhotoPrismDat
 import ua.com.radiokot.photoprism.features.people.data.model.Person
 import ua.com.radiokot.photoprism.util.LocalDate
 import java.lang.ref.WeakReference
+import java.net.HttpURLConnection
 
 /**
  * Turned out to be not that simple after all...
@@ -318,14 +320,26 @@ class SimpleGalleryMediaRepository(
     fun delete(
         itemUids: Collection<String>,
     ): Completable = {
-        // TODO do in one request with state "any" on next PP release.
         val batch = PhotoPrismBatchPhotoUids(itemUids)
 
-        batch.state = null
-        photoPrismPhotosService.batchArchive(batch)
+        try {
+            batch.state = "any"
+            photoPrismPhotosService.batchDelete(batch)
+        } catch (e: HttpException) {
+            if (e.code() != HttpURLConnection.HTTP_BAD_REQUEST) {
+                throw e
+            }
 
-        batch.state = "archived"
-        photoPrismPhotosService.batchDelete(batch)
+            log.debug {
+                "delete(): fallback_to_archive_then_delete"
+            }
+
+            batch.state = null
+            photoPrismPhotosService.batchArchive(batch)
+
+            batch.state = "archived"
+            photoPrismPhotosService.batchDelete(batch)
+        }
     }
         .toCompletable()
         .subscribeOn(Schedulers.io())
